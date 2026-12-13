@@ -28,6 +28,75 @@ VALUES
     1
 );
 
+-- =========================================================
+-- PRIMARY VEHICLE LUGGAGE CAPACITY
+--
+-- Vehicle 1 currently represents the 6-seat VW Caddy.
+--
+-- Each row defines:
+-- passenger count + large cases -> maximum small bags.
+-- =========================================================
+
+INSERT IGNORE INTO vehicle_luggage_rules
+(
+    vehicleID,
+    passengers,
+    largeCases,
+    maxSmallBags
+)
+VALUES
+
+-- 1 passenger
+(1, 1, 0, 8),
+(1, 1, 1, 8),
+(1, 1, 2, 8),
+(1, 1, 3, 6),
+(1, 1, 4, 4),
+(1, 1, 5, 2),
+(1, 1, 6, 0),
+
+-- 2 passengers
+(1, 2, 0, 8),
+(1, 2, 1, 8),
+(1, 2, 2, 8),
+(1, 2, 3, 6),
+(1, 2, 4, 4),
+(1, 2, 5, 2),
+(1, 2, 6, 0),
+
+-- 3 passengers
+(1, 3, 0, 8),
+(1, 3, 1, 8),
+(1, 3, 2, 8),
+(1, 3, 3, 6),
+(1, 3, 4, 4),
+(1, 3, 5, 2),
+(1, 3, 6, 0),
+
+-- 4 passengers
+(1, 4, 0, 8),
+(1, 4, 1, 8),
+(1, 4, 2, 8),
+(1, 4, 3, 6),
+(1, 4, 4, 4),
+(1, 4, 5, 2),
+(1, 4, 6, 0),
+
+-- 5 passengers
+(1, 5, 0, 8),
+(1, 5, 1, 8),
+(1, 5, 2, 6),
+(1, 5, 3, 4),
+(1, 5, 4, 2),
+(1, 5, 5, 0),
+
+-- 6 passengers
+(1, 6, 0, 8),
+(1, 6, 1, 7),
+(1, 6, 2, 5),
+(1, 6, 3, 3),
+(1, 6, 4, 0);
+
 
 -- =========================================================
 -- AIRPORT MASTER DATA
@@ -149,12 +218,46 @@ VALUES
 -- =========================================================
 
 INSERT IGNORE INTO airport_journey_rules
-(airportName, journeyType, blockMinutes, isActive)
-VALUES
-('Edinburgh Airport', 'pickup', 120, 1),
-('Edinburgh Airport', 'dropoff', 60, 1),
-('Glasgow Airport', 'pickup', 180, 1),
-('Glasgow Airport', 'dropoff', 180, 1);
+(
+    airportID,
+    journeyType,
+    blockMinutes,
+    isActive
+)
+SELECT
+    a.airportID,
+    rules.journeyType,
+    rules.blockMinutes,
+    1
+FROM (
+    SELECT
+        'Edinburgh Airport' AS airportName,
+        'pickup' AS journeyType,
+        120 AS blockMinutes
+
+    UNION ALL
+
+    SELECT
+        'Edinburgh Airport',
+        'dropoff',
+        60
+
+    UNION ALL
+
+    SELECT
+        'Glasgow Airport',
+        'pickup',
+        180
+
+    UNION ALL
+
+    SELECT
+        'Glasgow Airport',
+        'dropoff',
+        180
+) rules
+JOIN airports a
+    ON a.airportName = rules.airportName;
 
 
 -- =========================================================
@@ -165,14 +268,31 @@ VALUES
 
 INSERT IGNORE INTO airport_charges
 (
-    airportName,
+    airportID,
     pickupCharge,
     dropoffCharge,
     isActive
 )
-VALUES
-('Edinburgh Airport', 8.50, 8.50, 1),
-('Glasgow Airport', 0.00, 0.00, 1);
+SELECT
+    a.airportID,
+    charges.pickupCharge,
+    charges.dropoffCharge,
+    1
+FROM (
+    SELECT
+        'Edinburgh Airport' AS airportName,
+        8.50 AS pickupCharge,
+        8.50 AS dropoffCharge
+
+    UNION ALL
+
+    SELECT
+        'Glasgow Airport',
+        0.00,
+        0.00
+) charges
+JOIN airports a
+    ON a.airportName = charges.airportName;
 
 
 -- =========================================================

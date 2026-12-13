@@ -223,33 +223,33 @@ include __DIR__ . '/../../includes/nav.php';
             </div>
 
 
-            <!-- JOURNEY RULES -->
+                    <!-- JOURNEY RULES -->
+                    <div class="col-md-6 col-xl-4">
 
-            <div class="col-md-6 col-xl-4">
+                        <div class="feature-box h-100">
 
-                <div class="feature-box h-100">
+                            <i class="fa-solid fa-hourglass-half"></i>
 
-                    <i class="fa-solid fa-hourglass-half"></i>
+                            <h3>
+                                Journey Rules
+                            </h3>
 
-                    <h3>
-                        Journey Rules
-                    </h3>
+                            <p>
+                                Control how long each airport pickup or drop-off
+                                reserves the assigned vehicle.
+                            </p>
 
-                    <p>
-                        Control how long each airport pickup or drop-off
-                        reserves the assigned vehicle.
-                    </p>
+                            <a
+                                href="/admin/journey-rules.php"
+                                class="text-link"
+                            >
+                                Manage Journey Rules
+                                <i class="fa-solid fa-arrow-right ms-1"></i>
+                            </a>
 
-                    <a
-                        href="#"
-                        class="text-link"
-                    >
-                        Coming soon
-                    </a>
+                        </div>
 
-                </div>
-
-            </div>
+                    </div>
 
 
         </div>

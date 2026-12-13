@@ -103,11 +103,26 @@ include __DIR__ . '/../../includes/nav.php';
                 </div>
 
                 <div class="col-md-6 col-lg-4">
-                    <div class="feature-box">
+                    <div class="feature-box h-100">
+
                         <i class="fa-solid fa-car"></i>
+
                         <h3>Manage Vehicles</h3>
-                        <p>Enable or disable cars and change minimum notice periods.</p>
-                        <a href="/admin/vehicles.php" class="text-link">Manage vehicles</a>
+
+                        <p>
+                            Manage your fleet, passenger and luggage
+                            capacities, vehicle availability and
+                            booking priorities.
+                        </p>
+
+                        <a
+                            href="/admin/vehicles.php"
+                            class="text-link"
+                        >
+                            Manage Vehicles
+                            <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </a>
+
                     </div>
                 </div>
 

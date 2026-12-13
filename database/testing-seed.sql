@@ -28,28 +28,106 @@ VALUES
     2
 );
 
+-- =========================================================
+-- TEST VEHICLE 2 LUGGAGE CAPACITY
+--
+-- Same capacity as Vehicle 1 so this vehicle can be used
+-- for availability/failover testing.
+-- =========================================================
+
+INSERT IGNORE INTO vehicle_luggage_rules
+(
+    vehicleID,
+    passengers,
+    largeCases,
+    maxSmallBags
+)
+VALUES
+
+-- 1 passenger
+(2, 1, 0, 8),
+(2, 1, 1, 8),
+(2, 1, 2, 8),
+(2, 1, 3, 6),
+(2, 1, 4, 4),
+(2, 1, 5, 2),
+(2, 1, 6, 0),
+
+-- 2 passengers
+(2, 2, 0, 8),
+(2, 2, 1, 8),
+(2, 2, 2, 8),
+(2, 2, 3, 6),
+(2, 2, 4, 4),
+(2, 2, 5, 2),
+(2, 2, 6, 0),
+
+-- 3 passengers
+(2, 3, 0, 8),
+(2, 3, 1, 8),
+(2, 3, 2, 8),
+(2, 3, 3, 6),
+(2, 3, 4, 4),
+(2, 3, 5, 2),
+(2, 3, 6, 0),
+
+-- 4 passengers
+(2, 4, 0, 8),
+(2, 4, 1, 8),
+(2, 4, 2, 8),
+(2, 4, 3, 6),
+(2, 4, 4, 4),
+(2, 4, 5, 2),
+(2, 4, 6, 0),
+
+-- 5 passengers
+(2, 5, 0, 8),
+(2, 5, 1, 8),
+(2, 5, 2, 6),
+(2, 5, 3, 4),
+(2, 5, 4, 2),
+(2, 5, 5, 0),
+
+-- 6 passengers
+(2, 6, 0, 8),
+(2, 6, 1, 7),
+(2, 6, 2, 5),
+(2, 6, 3, 3),
+(2, 6, 4, 0);
+
 
 -- =========================================================
 -- TEST PRICING FOR VEHICLE 2
--- Deliberately higher than Car 1 so we can easily see
--- when the booking system has moved to Car 2.
+--
+-- Vehicle 2 is deliberately £5 more expensive than Vehicle 1.
+-- This makes availability/failover testing easy to recognise.
+--
+-- Prices are created for every pricing period and every
+-- airport-transfer passenger band currently configured.
 -- =========================================================
 
 INSERT IGNORE INTO airport_pricing
 (
     vehicleID,
-    airportName,
-    zoneName,
+    airportID,
+    zoneID,
+    pricingPeriodID,
+    passengerBandID,
     journeyType,
-    basePrice
+    basePrice,
+    isActive
 )
-VALUES
-(2, 'Edinburgh Airport', 'Zone A', 'pickup', 40.00),
-(2, 'Edinburgh Airport', 'Zone A', 'dropoff', 40.00),
-(2, 'Edinburgh Airport', 'Zone B', 'pickup', 50.00),
-(2, 'Edinburgh Airport', 'Zone B', 'dropoff', 50.00),
-(2, 'Glasgow Airport', 'Zone A', 'pickup', 105.00),
-(2, 'Glasgow Airport', 'Zone A', 'dropoff', 105.00);
+SELECT
+    2,
+    ap.airportID,
+    ap.zoneID,
+    ap.pricingPeriodID,
+    ap.passengerBandID,
+    ap.journeyType,
+    ap.basePrice + 5.00,
+    1
+FROM airport_pricing ap
+WHERE ap.vehicleID = 1;
 
 USE ediventures_db;
 

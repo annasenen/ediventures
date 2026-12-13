@@ -2342,3 +2342,464 @@ input:focus-visible + span {
     }
 
 }
+
+/*
+|--------------------------------------------------------------------------
+| AIRPORT CONFIGURATION NAVIGATION
+|--------------------------------------------------------------------------
+*/
+
+.admin-airport-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    padding: 0.65rem 0.85rem;
+
+    background: var(--brand-white);
+    border: 1px solid var(--brand-border);
+    border-radius: var(--radius-sm);
+}
+
+.admin-airport-nav-context {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+
+    min-width: 0;
+}
+
+.admin-airport-nav-label {
+    color: var(--brand-muted);
+    font-size: 0.78rem;
+    white-space: nowrap;
+}
+
+.admin-airport-nav-airport {
+    color: var(--brand-text);
+    font-size: 0.9rem;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-airport-nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.admin-airport-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+
+    padding: 0.38rem 0.6rem;
+
+    border-radius: 8px;
+
+    color: var(--brand-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.2;
+
+    text-decoration: none;
+
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.admin-airport-nav-link:hover {
+    background: var(--brand-green-soft);
+    color: var(--brand-green-dark);
+}
+
+.admin-airport-nav-link.is-active {
+    background: var(--brand-green-soft);
+    color: var(--brand-green-dark);
+}
+
+.admin-airport-nav-link i {
+    font-size: 0.75rem;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| AIRPORT NAVIGATION — MOBILE
+|--------------------------------------------------------------------------
+*/
+
+@media (max-width: 767.98px) {
+
+    .admin-airport-nav {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        padding: 0.65rem 0.75rem;
+    }
+
+    .admin-airport-nav-context {
+        gap: 0.35rem;
+    }
+
+    .admin-airport-nav-links {
+        width: 100%;
+        gap: 0.2rem;
+    }
+
+    .admin-airport-nav-link {
+        flex: 1 1 auto;
+        justify-content: center;
+
+        min-width: 0;
+        padding: 0.42rem 0.45rem;
+
+        text-align: center;
+    }
+
+}
+
+
+@media (max-width: 420px) {
+
+    .admin-airport-nav-context {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.1rem;
+    }
+
+    .admin-airport-nav-links {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .admin-airport-nav-link {
+        width: 100%;
+        font-size: 0.76rem;
+    }
+
+}
+
+/*
+|--------------------------------------------------------------------------
+| AIRPORT CONFIGURATION OVERVIEW
+|--------------------------------------------------------------------------
+*/
+
+.admin-airport-overview-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.admin-airport-overview-row {
+    display: grid;
+    grid-template-columns:
+        minmax(190px, 1.2fr)
+        minmax(180px, 1fr)
+        minmax(180px, 1fr)
+        minmax(180px, 1fr);
+
+    align-items: stretch;
+
+    background: var(--brand-white);
+    border: 1px solid var(--brand-border);
+    border-radius: var(--radius-sm);
+
+    overflow: hidden;
+}
+
+.admin-airport-overview-airport {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.15rem;
+
+    padding: 0.85rem 1rem;
+}
+
+.admin-airport-overview-airport strong {
+    color: var(--brand-text);
+    font-size: 0.95rem;
+}
+
+.admin-airport-overview-airport span {
+    color: var(--brand-muted);
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.admin-airport-overview-setting {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.4rem;
+
+    padding: 0.8rem 0.9rem;
+
+    border-left: 1px solid var(--brand-border);
+
+    color: inherit;
+    text-decoration: none;
+
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.admin-airport-overview-setting:hover {
+    background: var(--brand-green-soft);
+}
+
+.admin-airport-overview-setting-title {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+
+    color: var(--brand-muted);
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.admin-airport-overview-setting-title i {
+    font-size: 0.72rem;
+}
+
+.admin-airport-overview-values {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+
+    color: var(--brand-muted);
+    font-size: 0.78rem;
+}
+
+.admin-airport-overview-values strong {
+    color: var(--brand-text);
+    font-weight: 700;
+}
+
+.admin-airport-overview-success,
+.admin-airport-overview-warning {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.admin-airport-overview-success {
+    color: var(--brand-green-dark);
+}
+
+.admin-airport-overview-warning {
+    color: #8a5a00;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| INACTIVE AIRPORTS
+|--------------------------------------------------------------------------
+*/
+
+.admin-airport-overview-inactive {
+    background: var(--brand-white);
+    border: 1px solid var(--brand-border);
+    border-radius: var(--radius-sm);
+}
+
+.admin-airport-overview-inactive summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    padding: 0.75rem 1rem;
+
+    color: var(--brand-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.admin-airport-overview-inactive summary span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 1.5rem;
+    height: 1.5rem;
+
+    padding: 0 0.4rem;
+
+    background: var(--brand-light);
+    border-radius: 999px;
+
+    font-size: 0.72rem;
+}
+
+.admin-airport-overview-inactive-list {
+    border-top: 1px solid var(--brand-border);
+}
+
+.admin-airport-overview-inactive-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    padding: 0.7rem 1rem;
+
+    border-bottom: 1px solid var(--brand-border);
+
+    font-size: 0.8rem;
+}
+
+.admin-airport-overview-inactive-row:last-child {
+    border-bottom: 0;
+}
+
+.admin-airport-overview-inactive-row small {
+    margin-left: 0.35rem;
+
+    color: var(--brand-muted);
+    font-size: 0.72rem;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| AIRPORT OVERVIEW — TABLET
+|--------------------------------------------------------------------------
+*/
+
+@media (max-width: 991.98px) {
+
+    .admin-airport-overview-row {
+        grid-template-columns:
+            minmax(170px, 1fr)
+            repeat(3, minmax(150px, 1fr));
+    }
+
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| AIRPORT OVERVIEW — MOBILE
+|--------------------------------------------------------------------------
+*/
+
+@media (max-width: 767.98px) {
+
+    .admin-airport-overview-row {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-airport-overview-airport {
+        padding: 0.8rem 0.9rem;
+
+        background: var(--brand-light);
+    }
+
+    .admin-airport-overview-setting {
+        border-left: 0;
+        border-top: 1px solid var(--brand-border);
+
+        padding: 0.75rem 0.9rem;
+    }
+
+    .admin-airport-overview-values {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+}
+
+/*
+|--------------------------------------------------------------------------
+| ADMIN PAGE NAVIGATION BUTTONS
+|--------------------------------------------------------------------------
+*/
+
+.admin-page-nav-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+
+    min-height: 42px;
+    padding: 0.55rem 1rem;
+
+    background: transparent;
+    border: 1px solid var(--brand-muted);
+    border-radius: var(--radius-md);
+
+    color: var(--brand-muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.admin-page-nav-button:hover,
+.admin-page-nav-button:focus-visible {
+    background: var(--brand-white);
+    border-color: var(--brand-dark);
+    color: var(--brand-dark);
+    text-decoration: none;
+}
+
+.admin-page-nav-button:focus-visible {
+    outline: 3px solid var(--brand-green-soft);
+    outline-offset: 2px;
+}
+
+/* ========================================
+   ADMIN - RESPONSIVE VEHICLE CARDS
+======================================== */
+
+.admin-vehicle-mobile-card {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: var(--brand-white);
+    border: 1px solid var(--brand-border);
+    border-radius: var(--radius-md);
+    overflow-wrap: anywhere;
+}
+
+.admin-vehicle-mobile-card:last-child {
+    margin-bottom: 0;
+}
+
+.admin-vehicle-mobile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--brand-border);
+}
+
+.admin-vehicle-mobile-actions .btn {
+    min-height: 42px;
+    font-size: 0.88rem;
+    font-weight: 600;
+}

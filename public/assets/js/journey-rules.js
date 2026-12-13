@@ -1,9 +1,57 @@
 document.addEventListener(
     'DOMContentLoaded',
-
     function () {
-
         'use strict';
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | HISTORY BACK BUTTON
+        |--------------------------------------------------------------------------
+        */
+
+        const historyBackButton =
+            document.getElementById(
+                'adminHistoryBackButton'
+            );
+
+        if (historyBackButton) {
+
+            historyBackButton.addEventListener(
+                'click',
+                function () {
+
+                    const referrer =
+                        document.referrer;
+
+                    if (referrer) {
+
+                        try {
+
+                            const previousUrl =
+                                new URL(referrer);
+
+                            if (
+                                previousUrl.origin ===
+                                window.location.origin
+                            ) {
+                                window.history.back();
+                                return;
+                            }
+
+                        } catch (error) {
+                            // Use the safe fallback below.
+                        }
+
+                    }
+
+                    window.location.href =
+                        '/admin/airport-settings.php';
+
+                }
+            );
+
+        }
 
 
         /*
@@ -39,11 +87,11 @@ document.addEventListener(
 
             airportSelect.addEventListener(
                 'change',
-
                 function () {
                     selectorForm.requestSubmit();
                 }
             );
+
         }
 
 

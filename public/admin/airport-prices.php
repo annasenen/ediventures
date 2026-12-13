@@ -807,37 +807,43 @@ include __DIR__ . '/../../includes/nav.php';
 
         <div class="container">
 
-            <div class="mb-4">
-
-                <a
-                    href="/admin/airport-settings.php"
-                    class="btn btn-outline-secondary btn-sm"
-                >
-                    <i class="fa-solid fa-arrow-left me-1"></i>
-                    Airport Settings
-                </a>
-
-            </div>
-
-
             <!-- =====================================================
-                 PAGE INTRO
+                PAGE HEADER
             ====================================================== -->
 
-            <div
-                class="
-                    d-flex
-                    justify-content-between
-                    align-items-start
-                    flex-wrap
-                    gap-3
-                    mb-4
-                "
-            >
+            <div class="admin-page-toolbar mb-4">
 
-                <div>
+                <div class="w-100">
 
-                    <h2 class="section-title mb-1">
+                    <div
+                        class="
+                            d-flex
+                            justify-content-between
+                            align-items-center
+                            gap-3
+                        "
+                    >
+
+                        <a
+                            href="/admin/airport-settings.php"
+                            class="admin-page-nav-button"
+                        >
+                            <i class="fa-solid fa-arrow-left"></i>
+                            Airport Settings
+                        </a>
+
+                        <button
+                            type="button"
+                            class="admin-page-nav-button"
+                            id="adminHistoryBackButton"
+                        >
+                            <i class="fa-solid fa-arrow-left"></i>
+                            Back
+                        </button>
+
+                    </div>
+
+                    <h2 class="admin-page-title mt-3 mb-1">
                         Base Airport Fares
                     </h2>
 

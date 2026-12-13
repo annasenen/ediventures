@@ -1,13 +1,53 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    const airportSelect =
-        document.getElementById('airportID');
+    /*
+     * ---------------------------------------------------------
+     * HISTORY BACK BUTTON
+     * ---------------------------------------------------------
+     */
 
-    const selectorForm =
-        document.getElementById('airportChargeSelectorForm');
+    const historyBackButton =
+        document.getElementById(
+            'adminHistoryBackButton'
+        );
 
-    const loadButton =
-        document.getElementById('airportChargeLoadButton');
+    if (historyBackButton) {
+
+        historyBackButton.addEventListener(
+            'click',
+            () => {
+
+                const referrer =
+                    document.referrer;
+
+                if (referrer) {
+
+                    try {
+
+                        const previousUrl =
+                            new URL(referrer);
+
+                        if (
+                            previousUrl.origin ===
+                            window.location.origin
+                        ) {
+                            window.history.back();
+                            return;
+                        }
+
+                    } catch (error) {
+                        // Use the safe fallback below.
+                    }
+
+                }
+
+                window.location.href =
+                    '/admin/airport-settings.php';
+
+            }
+        );
+
+    }
 
 
     /*
@@ -22,15 +62,32 @@ document.addEventListener('DOMContentLoaded', () => {
      * button remains available.
      */
 
+    const airportSelect =
+        document.getElementById('airportID');
+
+    const selectorForm =
+        document.getElementById(
+            'airportChargeSelectorForm'
+        );
+
+    const loadButton =
+        document.getElementById(
+            'airportChargeLoadButton'
+        );
+
     if (airportSelect && selectorForm) {
 
         if (loadButton) {
             loadButton.style.display = 'none';
         }
 
-        airportSelect.addEventListener('change', () => {
-            selectorForm.requestSubmit();
-        });
+        airportSelect.addEventListener(
+            'change',
+            () => {
+                selectorForm.requestSubmit();
+            }
+        );
+
     }
 
 
@@ -41,7 +98,9 @@ document.addEventListener('DOMContentLoaded', () => {
      */
 
     const params =
-        new URLSearchParams(window.location.search);
+        new URLSearchParams(
+            window.location.search
+        );
 
     if (params.get('saved') !== '1') {
         return;

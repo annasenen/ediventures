@@ -2744,6 +2744,383 @@ class AirportSettingsService
             ->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    public function getAirportConfigurationOverview(): array
+    {
+        /*
+        |--------------------------------------------------------------------------
+        | LOAD AIRPORTS
+        |--------------------------------------------------------------------------
+        */
+
+        $airports =
+            $this->getAirports();
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | LOAD JOURNEY RULES
+        |--------------------------------------------------------------------------
+        */
+
+        $journeyRules =
+            $this->getJourneyRules();
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | LOAD AIRPORT CHARGES
+        |--------------------------------------------------------------------------
+        */
+
+        $airportCharges =
+            $this->getAirportCharges();
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | EXPECTED ACTIVE PRICE COMBINATIONS
+        |--------------------------------------------------------------------------
+        |
+        | Every active airport can potentially require a price for:
+        |
+        | active vehicle
+        | × active zone
+        | × active rate period
+        | × active airport passenger band
+        | × pickup/drop-off
+        |
+        */
+
+        $activeVehicleCount =
+            (int)$this->pdo
+                ->query("
+                    SELECT COUNT(*)
+                    FROM vehicles
+                    WHERE isActive = 1
+                    AND isArchived = 0
+                ")
+                ->fetchColumn();
+
+
+        $activeZoneCount =
+            (int)$this->pdo
+                ->query("
+                    SELECT COUNT(*)
+                    FROM zones
+                    WHERE isActive = 1
+                ")
+                ->fetchColumn();
+
+
+        $activePeriodCount =
+            (int)$this->pdo
+                ->query("
+                    SELECT COUNT(*)
+                    FROM pricing_periods
+                    WHERE isActive = 1
+                ")
+                ->fetchColumn();
+
+
+        $activePassengerBandCount =
+            (int)$this->pdo
+                ->query("
+                    SELECT COUNT(*)
+                    FROM passenger_bands
+                    WHERE serviceType = 'airport_transfer'
+                    AND isActive = 1
+                ")
+                ->fetchColumn();
+
+
+        $expectedPriceCount =
+            $activeVehicleCount
+            * $activeZoneCount
+            * $activePeriodCount
+            * $activePassengerBandCount
+            * 2;
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | ACTIVE PRICE COUNTS BY AIRPORT
+        |--------------------------------------------------------------------------
+        */
+
+        $priceCountStmt =
+            $this->pdo->query("
+                SELECT
+                    ap.airportID,
+                    COUNT(*) AS configuredPriceCount
+                FROM airport_pricing ap
+
+                JOIN vehicles v
+                    ON ap.vehicleID = v.vehicleID
+
+                JOIN zones z
+                    ON ap.zoneID = z.zoneID
+
+                JOIN pricing_periods pp
+                    ON ap.pricingPeriodID = pp.pricingPeriodID
+
+                JOIN passenger_bands pb
+                    ON ap.passengerBandID = pb.passengerBandID
+
+                WHERE ap.isActive = 1
+
+                AND v.isActive = 1
+                AND v.isArchived = 0
+
+                AND z.isActive = 1
+
+                AND pp.isActive = 1
+
+                AND pb.serviceType = 'airport_transfer'
+                AND pb.isActive = 1
+
+                AND ap.journeyType IN (
+                    'pickup',
+                    'dropoff'
+                )
+
+                GROUP BY ap.airportID
+            ");
+
+
+        $priceCounts = [];
+
+        foreach (
+            $priceCountStmt->fetchAll(
+                PDO::FETCH_ASSOC
+            )
+            as $row
+        ) {
+
+            $priceCounts[
+                (int)$row['airportID']
+            ] =
+                (int)$row[
+                    'configuredPriceCount'
+                ];
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | INDEX JOURNEY RULES
+        |--------------------------------------------------------------------------
+        */
+
+        $rulesByAirport = [];
+
+        foreach ($journeyRules as $rule) {
+
+            $airportID =
+                (int)$rule['airportID'];
+
+            $journeyType =
+                (string)$rule['journeyType'];
+
+            if (
+                !isset(
+                    $rulesByAirport[$airportID]
+                )
+            ) {
+                $rulesByAirport[$airportID] = [];
+            }
+
+            $rulesByAirport[
+                $airportID
+            ][
+                $journeyType
+            ] =
+                $rule;
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | INDEX AIRPORT CHARGES
+        |--------------------------------------------------------------------------
+        */
+
+        $chargesByAirport = [];
+
+        foreach ($airportCharges as $charge) {
+
+            $chargesByAirport[
+                (int)$charge['airportID']
+            ] =
+                $charge;
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | BUILD OVERVIEW
+        |--------------------------------------------------------------------------
+        */
+
+        $overview = [];
+
+        foreach ($airports as $airport) {
+
+            $airportID =
+                (int)$airport['airportID'];
+
+
+            $pickupRule =
+                $rulesByAirport[
+                    $airportID
+                ]['pickup']
+                ?? null;
+
+
+            $dropoffRule =
+                $rulesByAirport[
+                    $airportID
+                ]['dropoff']
+                ?? null;
+
+
+            $charge =
+                $chargesByAirport[
+                    $airportID
+                ]
+                ?? null;
+
+
+            $configuredPriceCount =
+                $priceCounts[
+                    $airportID
+                ]
+                ?? 0;
+
+
+            $missingPriceCount =
+                max(
+                    0,
+                    $expectedPriceCount
+                    - $configuredPriceCount
+                );
+
+
+            $overview[] = [
+
+                'airportID' =>
+                    $airportID,
+
+                'airportName' =>
+                    (string)$airport[
+                        'airportName'
+                    ],
+
+                'airportCode' =>
+                    $airport[
+                        'airportCode'
+                    ] ?? null,
+
+                'isActive' =>
+                    (int)$airport[
+                        'isActive'
+                    ] === 1,
+
+
+                /*
+                |--------------------------------------------------------------------------
+                | JOURNEY RULES
+                |--------------------------------------------------------------------------
+                */
+
+                'pickupRule' =>
+                    $pickupRule
+                        ? [
+                            'blockMinutes' =>
+                                (int)$pickupRule[
+                                    'blockMinutes'
+                                ],
+
+                            'isActive' =>
+                                (int)$pickupRule[
+                                    'isActive'
+                                ] === 1
+                        ]
+                        : null,
+
+                'dropoffRule' =>
+                    $dropoffRule
+                        ? [
+                            'blockMinutes' =>
+                                (int)$dropoffRule[
+                                    'blockMinutes'
+                                ],
+
+                            'isActive' =>
+                                (int)$dropoffRule[
+                                    'isActive'
+                                ] === 1
+                        ]
+                        : null,
+
+
+                /*
+                |--------------------------------------------------------------------------
+                | AIRPORT CHARGES
+                |--------------------------------------------------------------------------
+                */
+
+                'charges' =>
+                    $charge
+                        ? [
+                            'pickupCharge' =>
+                                (float)$charge[
+                                    'pickupCharge'
+                                ],
+
+                            'dropoffCharge' =>
+                                (float)$charge[
+                                    'dropoffCharge'
+                                ],
+
+                            'isActive' =>
+                                (int)$charge[
+                                    'isActive'
+                                ] === 1
+                        ]
+                        : null,
+
+
+                /*
+                |--------------------------------------------------------------------------
+                | AIRPORT PRICES
+                |--------------------------------------------------------------------------
+                */
+
+                'prices' => [
+
+                    'configuredCount' =>
+                        $configuredPriceCount,
+
+                    'expectedCount' =>
+                        $expectedPriceCount,
+
+                    'missingCount' =>
+                        $missingPriceCount,
+
+                    'isComplete' =>
+                        $expectedPriceCount > 0
+                        &&
+                        $missingPriceCount === 0
+
+                ]
+
+            ];
+        }
+
+
+        return $overview;
+    }
+
     public function getAirportChargeById(int $chargeID): ?array
     {
         $stmt = $this->pdo->prepare("

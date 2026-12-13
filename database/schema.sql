@@ -4,8 +4,9 @@ COLLATE utf8mb4_unicode_ci;
 
 USE ediventures_db;
 
-DROP TABLE IF EXISTS bookings;
+DROP TABLE IF EXISTS bookings; 
 DROP TABLE IF EXISTS vehicle_blocks;
+DROP TABLE IF EXISTS vehicle_luggage_rules;
 DROP TABLE IF EXISTS airport_charges;
 DROP TABLE IF EXISTS airport_pricing;
 DROP TABLE IF EXISTS passenger_bands;
@@ -92,6 +93,31 @@ CREATE TABLE vehicles (
     minimumNoticeHours INT DEFAULT 1,
     vehiclePriority INT DEFAULT 1,
     createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE vehicle_luggage_rules (
+    vehicleLuggageRuleID INT AUTO_INCREMENT PRIMARY KEY,
+    vehicleID INT NOT NULL,
+
+    passengers INT NOT NULL,
+    largeCases INT NOT NULL,
+    maxSmallBags INT NOT NULL,
+
+    createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updatedAt DATETIME DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT uq_vehicle_luggage_rule
+        UNIQUE (
+            vehicleID,
+            passengers,
+            largeCases
+        ),
+
+    CONSTRAINT fk_vehicle_luggage_rules_vehicle
+        FOREIGN KEY (vehicleID)
+        REFERENCES vehicles(vehicleID)
+        ON DELETE CASCADE
 );
 
 CREATE TABLE airport_reference (

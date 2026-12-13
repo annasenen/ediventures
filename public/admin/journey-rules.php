@@ -485,6 +485,10 @@ if ($selectedAirportID > 0) {
     }
 }
 
+$airportConfigurationOverview =
+    $settingsService
+        ->getAirportConfigurationOverview();
+
 
 include __DIR__ . '/../../includes/header.php';
 include __DIR__ . '/../../includes/nav.php';
@@ -545,15 +549,35 @@ include __DIR__ . '/../../includes/nav.php';
 
             <div class="admin-page-toolbar mb-4">
 
-                <div>
+                <div class="w-100">
 
-                    <a
-                        href="/admin/airport-settings.php"
-                        class="admin-back-link"
+                    <div
+                        class="
+                            d-flex
+                            justify-content-between
+                            align-items-center
+                            gap-3
+                        "
                     >
-                        <i class="fa-solid fa-arrow-left me-2"></i>
-                        Airport Settings
-                    </a>
+
+                        <a
+                            href="/admin/airport-settings.php"
+                            class="admin-page-nav-button"
+                        >
+                            <i class="fa-solid fa-arrow-left"></i>
+                            Airport Settings
+                        </a>
+
+                        <button
+                            type="button"
+                            class="admin-page-nav-button"
+                            id="adminHistoryBackButton"
+                        >
+                            <i class="fa-solid fa-arrow-left"></i>
+                            Back
+                        </button>
+
+                    </div>
 
                     <h2 class="admin-page-title mt-3 mb-1">
                         Vehicle Blocking Rules
@@ -718,6 +742,21 @@ include __DIR__ . '/../../includes/nav.php';
                     </div>
 
                 </div>
+
+
+                <!-- =================================================
+                     AIRPORT CONFIGURATION NAVIGATION
+                ================================================== -->
+
+                <?php
+
+                $airportAdminCurrentPage =
+                    'journey-rules';
+
+                include __DIR__ .
+                    '/../../includes/admin-airport-nav.php';
+
+                ?>
 
 
                 <!-- =================================================
@@ -1013,6 +1052,13 @@ include __DIR__ . '/../../includes/nav.php';
 
                 </div>
 
+                <?php
+
+                include __DIR__ .
+                    '/../../includes/admin-airport-overview.php';
+
+                ?>
+                
 
             <?php endif; ?>
 
